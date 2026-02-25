@@ -1,79 +1,11 @@
-<div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 30px; background-color: #f8fafc; min-height: 100vh;">
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
-    <div>
-      <h1 style="color: #1e293b; margin: 0; font-size: 24px;"> Quản lý sản phẩm </h1>
-      <p style="color: #64748b; margin: 5px 0 0 0;"> Tổng cộng <b> {{store.totalProducts()}}</b> Sản phẩm trong kho </p>
-    </div>
-    <button (click)="store.selectProduct(null)" style="background: #2563eb; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.3s;">
-      Thêm sản phẩm mới
-    </button>
+<div class="admin-container">
+  <div class="header-section">
+    <h1>Quản lý kho hàng</h1>
+    <button class="btn btn-primary" (click)="store.selectProduct(null)">+ Thêm mới</button>
   </div>
 
-  <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 25px;">
-    <div style="background: white; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); overflow: hidden;">
-      <table style="width: 100%; border-collapse: collapse; text-align: left;">
-        <thead style="background: #f1f5f9; color: #475569; text-transform: uppercase; font-size: 12px;">
-          <tr>
-            <th style="padding: 15px;"> Sản phẩm </th>
-            <th style="padding: 15px;"> Giá </th>
-            <th style="padding: 15px; text-align:  center;"> Chi tiết </th>
-          </tr>
-        </thead>
-        <tbody style="color: #334155;">
-          @for (p of store.products(); track p.id) {
-            <tr style="border-bottom: 1px solid #f1f5f9; transition: 0.2s;" [style.background]="store.selectedId() === p.id ? '#eff6ff' : 'transparent'">
-              <td style="padding: 15px;">
-                <div style="font-weight: 600; color: #1e293b;"> {{ p.name }}</div>
-              </td>
-              <td style="padding: 15px;"> {{p.price | number }}</td>
-              <td style="padding: 15px; text-align: center;">
-                <button (click)="store.selectProduct(p.id)" style="color: #2563eb; background: none; border: none; cursor: pointer; margin-right: 10px; font-weight: 500;"> Sửa </button>
-                <button (click)="store.deleteProduct(p.id)" style="color: #EE0000; background: none; border: none; cursor: pointer; font-weight: 500;"> Xóa </button>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
-
-    <div style="background: white; border-radius: 12px; padding: 25px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); height: fit-content; position: sticky; top: 30px">
-      <h3 style="margin-top: 0; color: #1e293b; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px;">
-        {{store.selectedProduct() ? 'Chỉnh sửa sản phẩm' : 'Thêm sản phẩm '}}
-      </h3>
-
-      <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
-        <div>
-          <label style="display: block; font-size: 14px; color: #64748b; margin-bottom: 5px;"> Tên sản phẩm </label>
-          <input #pName [value]="store.selectedProduct()?.name ?? ''" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
-        </div>
-
-        <div>
-          <label style="display: block; font-size: 14px; color: #64748b; margin-bottom: 5px;"> Giá bán </label>
-          <input #pPrice type="number" [value]="store.selectedProduct()?.price ?? ''" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
-        </div>
-
-        <div>
-          <label style="display: block; font-size: 14px; color: #64748b; margin-bottom: 5px;"> Mô tả </label>
-          <textarea #pDesc style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; height: 80px;"> {{ store.selectedProduct()?.description ?? ''}}</textarea>
-        </div>
-        <div style="display: flex; gap: 10px; margin-top: 10px;">
-          @if (store.selectedProduct(); as product) {
-            <button (click)="store.updateProduct({id: product.id, name: pName.value, price: +pPrice.value, description: pDesc.value})"
-                    style="flex: 1; background: #059669; color: white; border: none; padding: 12px; border-radius: 6px; cursor: pointer; font-weight: 600;">
-              Lưu thay đổi
-            </button>
-          } @else {
-            <button (click)="store.addProduct({ name: pName.value, price: +pPrice.value, description: pDesc.value})"
-              style="flex: 1; background: #2563eb; color: white; border: none; padding: 12px; border-radius: 6px; cursor: pointer; font-weight: 600;">
-              Tạo sản phẩm
-            </button>
-          }
-          <button (click)="store.selectProduct(null)" style="background: #f1f5f9; color: #475569; border: none; padding: 12px; border-radius: 6px; cursor: pointer; font-weight: 600;">
-            Hủy
-          </button>
-        </div>
-      </div>
-    </div>
-
+  <div class="main-layout">
+    <app-product-table></app-product-table>
+    <app-product-form></app-product-form>
   </div>
 </div>

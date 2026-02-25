@@ -1,0 +1,19 @@
+<div class="card">
+  <table class="product-table">
+    <thead>
+      <tr><th> Sản phẩm </th> <th> Giá </th> <th> Hành động </th></tr>
+    </thead>
+    <tbody>
+      @for (p of store.products(); track p.id) {
+        <tr [class.row-active]="store.selectedId() === p.id">
+          <td> <strong> {{p.name}} </strong></td>
+          <td> {{ p.price | currency }}</td>
+          <td>
+            <button class="btn-link" (click)="store.selectProduct(p.id)"> Sửa </button>
+            <button class="btn-danger" (click)="store.deleteProduct(p.id)"> Xóa </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
